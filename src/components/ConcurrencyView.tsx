@@ -4,19 +4,19 @@ import { WashiTape } from './TactileZine';
 
 interface ConcurrencyViewProps {
   race1State: Race1State;
-  setRace1State: React.Dispatch<React.SetStateAction<Race1State>>;
+  resetRace1: () => void;
   runRace1: () => void;
   race2State: Race2State;
-  setRace2State: React.Dispatch<React.SetStateAction<Race2State>>;
+  resetRace2: () => void;
   runRace2: () => void;
 }
 
 export const ConcurrencyView = ({
   race1State,
-  setRace1State,
+  resetRace1,
   runRace1,
   race2State,
-  setRace2State,
+  resetRace2,
   runRace2,
 }: ConcurrencyViewProps) => (
   <main className="max-w-6xl mx-auto px-4 sm:px-6 py-10 space-y-8">
@@ -127,9 +127,7 @@ export const ConcurrencyView = ({
             {race1State.running ? 'Evaluating Race...' : 'Simulate Simultaneous Requests'}
           </button>
           <button
-            onClick={() =>
-              setRace1State({ running: false, done: false, stock: 100, reserved: 0, logA: 'Idle', logB: 'Idle', step: 0 })
-            }
+            onClick={resetRace1}
             className="px-3.5 py-2.5 rounded-lg border-2 border-[#141716] bg-white hover:bg-gray-100 transition-colors"
             title="Reset"
           >
@@ -230,9 +228,7 @@ export const ConcurrencyView = ({
             {race2State.running ? 'Acquiring Lock...' : 'Simulate Race Claim'}
           </button>
           <button
-            onClick={() =>
-              setRace2State({ running: false, done: false, owner: null, logPriya: 'Idle', logRohan: 'Idle', step: 0 })
-            }
+            onClick={resetRace2}
             className="px-3.5 py-2.5 rounded-lg border-2 border-[#141716] bg-[#FBFBE9] hover:bg-white transition-colors"
             title="Reset"
           >

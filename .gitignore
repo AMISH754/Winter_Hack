@@ -11,6 +11,14 @@ node_modules
 dist
 dist-ssr
 *.local
+.env
+.env.*
+!.env.example
+.aws-sam/
+backend/dist/
+backend/node_modules/
+DEMO_SCRIPT.md
+blanket-run-demo.webm
 
 # Editor directories and files
 .vscode/*
