@@ -1,4 +1,4 @@
-export type ViewId = 'overview' | 'workflow' | 'workspaces' | 'concurrency' | 'analytics';
+export type ViewId = 'overview' | 'login' | 'dashboard' | 'analytics';
 export type RoleId = 'centre' | 'shelter' | 'volunteer' | 'admin';
 export type PriorityLevel = 'Critical' | 'High' | 'Normal' | 'Low';
 export type ItemCondition = 'New' | 'Like New' | 'Good';
@@ -41,6 +41,8 @@ export interface SupplyRequest {
   status: string;
   matchedCentreId: string | null;
   matchedCentreName: string | null;
+  matchedInventoryId?: string | null;
+  discrepancyNote?: string | null;
   createdAt: string;
 }
 
@@ -57,6 +59,7 @@ export interface PickupTask {
   quantity: number;
   priority: PriorityLevel | string;
   status: string;
+  assignedVolunteerId?: string | null;
   assignedVolunteer: string | null;
   photoProof: boolean;
   createdAt: string;
@@ -128,8 +131,12 @@ export interface ToastItem {
 }
 
 export interface CurrentUser {
+  id?: string;
   name: string;
-  role: string;
+  email?: string;
+  role: RoleId;
+  roleLabel: string;
+  orgId?: string;
   verified: boolean;
 }
 
@@ -145,6 +152,7 @@ export interface LiveMetrics {
   totalDistributed: number;
   activeRequests: number;
   verifiedVolunteers: number;
+  totalUsers: number;
   fulfillmentRate: number;
 }
 

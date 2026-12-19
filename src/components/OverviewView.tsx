@@ -101,7 +101,7 @@ export const OverviewView = ({
           <div className="lg:col-span-7 space-y-6">
             <div className="inline-flex items-center gap-2 font-mono-kicker text-[11px] text-[#68D89B] uppercase">
               <span className="w-2 h-2 rounded-full bg-[#68D89B] animate-pulse" />
-              AWS-NATIVE LOGISTICS · REAL-TIME INVENTORY CONSISTENCY
+              WINTER ESSENTIALS NETWORK · LIVE INVENTORY TRACKING
             </div>
 
             <div className="relative pt-4">
@@ -139,23 +139,23 @@ export const OverviewView = ({
             </div>
 
             <p className="text-[#9BA6A1] text-base sm:text-lg max-w-xl leading-relaxed">
-              Replacing fragmented WhatsApp groups and spreadsheets with an atomic, AWS Step Functions-orchestrated winter donation network connecting donation centres, shelters, volunteers, and administrators.
+              Replacing fragmented WhatsApp groups and spreadsheets with one reliable winter donation network connecting donation centres, shelters, volunteers, and administrators.
             </p>
 
             <div className="flex flex-wrap items-center gap-3 pt-2">
               <button
-                onClick={() => navigateView('workspaces', 'centre')}
+                onClick={() => navigateView('dashboard')}
                 className="px-6 py-3.5 rounded-xl bg-[#68D89B] text-[#141716] font-bold text-sm flex items-center gap-2 hover:bg-[#7CE3AB] hover:-translate-y-0.5 transition-all shadow-[0_4px_0_#0A4D41] active:translate-y-0.5"
               >
-                Enter Live Workspace
+                Open My Dashboard
                 <ArrowRight className="w-4 h-4" />
               </button>
               <button
-                onClick={() => navigateView('concurrency')}
+                onClick={() => navigateView('login')}
                 className="px-6 py-3.5 rounded-xl bg-white/5 text-[#F5F6F2] border border-white/15 font-semibold text-sm flex items-center gap-2 hover:bg-white/10 hover:-translate-y-0.5 transition-all"
               >
                 <Zap className="w-4 h-4 text-[#EFD9FF]" />
-                Run Concurrency Test
+                Sign In / Register
               </button>
             </div>
           </div>
@@ -176,10 +176,10 @@ export const OverviewView = ({
                 <div className="flex items-center justify-between mb-3">
                   <span className="font-mono-kicker text-[10px] text-[#68D89B] flex items-center gap-1.5">
                     <span className="w-1.5 h-1.5 rounded-full bg-[#68D89B] animate-ping" />
-                    LIVE DISPATCH FEED
+                    LIVE DELIVERY UPDATE
                   </span>
                   <span className="text-[10px] font-mono bg-[#68D89B]/20 text-[#68D89B] px-2 py-0.5 rounded">
-                    STEP FN: ACTIVE
+                    ACTIVE ROUTE
                   </span>
                 </div>
 
@@ -243,7 +243,7 @@ export const OverviewView = ({
       {/* BAND 3: OBSIDIAN DARK LIVE NUMBERS STRIP + CONTINUOUS SLIDING ENVELOPE CARDS */}
       <section
         ref={(el) => {
-          bandRefs.current[2] = el;
+          bandRefs.current[1] = el;
         }}
         className="bg-[#0E1110] py-16 sm:py-20 overflow-hidden"
       >
@@ -347,7 +347,7 @@ export const OverviewView = ({
       {/* BAND 4: TORN CREAM RIBBON + DEEP EMERALD STEP FUNCTIONS ENGINE */}
       <div
         ref={(el) => {
-          bandRefs.current[3] = el;
+          bandRefs.current[2] = el;
         }}
       >
         <TornEdge color="#FBFBE9" />
@@ -363,10 +363,10 @@ export const OverviewView = ({
             <div className="flex flex-wrap items-end justify-between gap-4 mb-8">
               <div>
                 <div className="font-mono-kicker text-xs text-[#68D89B] uppercase mb-2">
-                  AWS STEP FUNCTIONS STATE MACHINE
+                  END-TO-END RELIEF WORKFLOW
                 </div>
                 <h2 className="font-display font-bold text-4xl sm:text-5xl uppercase">
-                  10-STAGE <span className="text-[#EFD9FF]">FULFILLMENT ENGINE</span>
+                  HOW <span className="text-[#EFD9FF]">BLANKET RUN WORKS</span>
                 </h2>
               </div>
 
@@ -413,15 +413,15 @@ export const OverviewView = ({
             {/* Selected Stage Inspector */}
             <div className="bg-[#0E1110] border border-white/15 rounded-xl p-5 sm:p-6 grid grid-cols-1 md:grid-cols-3 gap-5">
               <div>
-                <div className="font-mono-kicker text-[10px] text-[#68D89B] mb-1">AWS SERVICE</div>
-                <div className="font-display font-bold text-lg text-[#EFD9FF]">{selectedStage.aws}</div>
+                <div className="font-mono-kicker text-[10px] text-[#68D89B] mb-1">STEP {String(selectedStage.step).padStart(2, '0')}</div>
+                <div className="font-display font-bold text-lg text-[#EFD9FF]">{selectedStage.name}</div>
               </div>
               <div>
-                <div className="font-mono-kicker text-[10px] text-[#68D89B] mb-1">DATA INVARIANT ENFORCED</div>
+                <div className="font-mono-kicker text-[10px] text-[#68D89B] mb-1">WHAT IS CHECKED</div>
                 <div className="text-sm text-[#F5F6F2]">{selectedStage.invariant}</div>
               </div>
               <div>
-                <div className="font-mono-kicker text-[10px] text-[#68D89B] mb-1">RETRY & COMPENSATION</div>
+                <div className="font-mono-kicker text-[10px] text-[#68D89B] mb-1">PROTECTION & RECOVERY</div>
                 <div className="text-sm text-[#9BA6A1]">{selectedStage.recovery}</div>
               </div>
             </div>
@@ -432,7 +432,7 @@ export const OverviewView = ({
       {/* BAND 5: TORN SOFT LILAC PAPER SHEET + 4 STICKY-NOTE ROLE PORTALS */}
       <div
         ref={(el) => {
-          bandRefs.current[4] = el;
+          bandRefs.current[3] = el;
         }}
       >
         <TornEdge color="#EFD9FF" className="bg-[#0A4D41]" />
@@ -445,7 +445,7 @@ export const OverviewView = ({
               CHOOSE YOUR <span className="text-[#0A584A]">COMMAND CENTER</span>
             </h2>
             <p className="text-sm sm:text-base text-[#141716]/80 mb-12 max-w-2xl">
-              Each role has dedicated Cognito-enforced views and atomic backend operations. Click any card to tear directly into its live workspace.
+              Each role gets its own dedicated dashboard after sign in. Your account role is verified securely before opening your workspace.
             </p>
 
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
@@ -513,7 +513,7 @@ export const OverviewView = ({
                   badge: 'RBAC',
                   desc: 'Monitor platform KPIs, suspend accounts, resolve disputes, and inspect audit logs.',
                   stats: [
-                    { label: 'USERS', value: `${liveMetrics.verifiedVolunteers + 4}` },
+                    { label: 'USERS', value: `${liveMetrics.totalUsers}` },
                     { label: 'AUDITS', value: `${auditLogs.length}` },
                     { label: 'RATE', value: `${liveMetrics.fulfillmentRate}%` },
                   ],
@@ -521,7 +521,7 @@ export const OverviewView = ({
               ].map((card, cardIdx) => {
                 const openRoleEnvelope = () =>
                   setEnvelopeCard({
-                    kicker: 'COGNITO ROLE PORTAL BRIEF',
+                    kicker: 'ROLE WORKSPACE OVERVIEW',
                     title: card.title,
                     subtitle: card.subtitle,
                     badge: card.badge,
@@ -531,9 +531,9 @@ export const OverviewView = ({
                     pocketBg: card.pocketBg,
                     description: card.desc,
                     stats: card.stats,
-                    actionLabel: `Tear Into ${card.title} Portal`,
-                    targetView: 'workspaces',
-                    targetRole: card.role,
+                    actionLabel: 'Sign In to Get Started',
+                    targetView: 'login',
+                    targetRole: null,
                   });
 
                 return (

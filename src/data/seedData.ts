@@ -31,11 +31,11 @@ export const INITIAL_CENTRES: Centre[] = [
 export const INITIAL_INVENTORY: InventoryItem[] = [
   { id: 'INV-101', centreId: 'CTR-001', centreName: 'Helping Hands Foundation', category: 'Blankets', description: 'Heavy wool thermal blankets (2.4kg)', total: 100, available: 100, reserved: 0, distributed: 0, condition: 'New', updatedAt: '2026-12-17 18:10' },
   { id: 'INV-102', centreId: 'CTR-001', centreName: 'Helping Hands Foundation', category: 'Jackets', description: 'Insulated windproof winter parkas', total: 50, available: 50, reserved: 0, distributed: 0, condition: 'Like New', updatedAt: '2026-12-17 18:12' },
-  { id: 'INV-103', centreId: 'CTR-001', centreName: 'Helping Hands Foundation', category: 'Sweaters', description: 'Knitted fleece & wool pullovers', total: 30, available: 30, reserved: 0, distributed: 0, condition: 'Good', updatedAt: '2026-12-17 18:15' },
+  { id: 'INV-103', centreId: 'CTR-001', centreName: 'Helping Hands Foundation', category: 'Sweaters', description: 'Knitted fleece & wool pullovers', total: 30, available: 12, reserved: 18, distributed: 0, condition: 'Good', updatedAt: '2026-12-17 18:15' },
   { id: 'INV-104', centreId: 'CTR-001', centreName: 'Helping Hands Foundation', category: 'Socks', description: 'Thermal merino wool pairs', total: 45, available: 45, reserved: 0, distributed: 0, condition: 'New', updatedAt: '2026-12-17 18:20' },
   { id: 'INV-201', centreId: 'CTR-002', centreName: 'Northside Warmth Hub', category: 'Blankets', description: 'Quilted cotton-fill winter blankets', total: 65, available: 50, reserved: 15, distributed: 0, condition: 'New', updatedAt: '2026-12-17 17:45' },
   { id: 'INV-202', centreId: 'CTR-002', centreName: 'Northside Warmth Hub', category: 'Jackets', description: 'Padded youth & adult coats', total: 40, available: 40, reserved: 0, distributed: 0, condition: 'Like New', updatedAt: '2026-12-17 17:50' },
-  { id: 'INV-203', centreId: 'CTR-002', centreName: 'Northside Warmth Hub', category: 'Winter Clothes', description: 'Thermal innerwear & woollen caps', total: 55, available: 35, reserved: 0, distributed: 20, condition: 'Good', updatedAt: '2026-12-17 17:55' },
+  { id: 'INV-203', centreId: 'CTR-002', centreName: 'Northside Warmth Hub', category: 'Winter Clothes', description: 'Thermal innerwear & woollen caps', total: 55, available: 15, reserved: 20, distributed: 20, condition: 'Good', updatedAt: '2026-12-17 17:55' },
 ];
 
 export const INITIAL_REQUESTS: SupplyRequest[] = [
@@ -105,7 +105,44 @@ export const INITIAL_REQUESTS: SupplyRequest[] = [
     status: 'Delivered',
     matchedCentreId: 'CTR-002',
     matchedCentreName: 'Northside Warmth Hub',
+    matchedInventoryId: 'INV-201',
     createdAt: '2026-12-17 14:15',
+  },
+  {
+    id: 'REQ-498',
+    shelterId: 'SHL-003',
+    shelterName: 'Asha Kiran Winter Home',
+    location: 'Lalpur Chowk, Ranchi',
+    distanceKm: 4.1,
+    peopleServed: 70,
+    category: 'Sweaters',
+    quantity: 18,
+    priority: 'High',
+    requiredBy: '2026-12-18',
+    notes: 'Youth & adult fleece pullovers ready for pickup.',
+    status: 'Reserved',
+    matchedCentreId: 'CTR-001',
+    matchedCentreName: 'Helping Hands Foundation',
+    matchedInventoryId: 'INV-103',
+    createdAt: '2026-12-17 17:30',
+  },
+  {
+    id: 'REQ-499',
+    shelterId: 'SHL-001',
+    shelterName: 'Hope Foundation Shelter',
+    location: 'Station Road Night Wing, Ranchi',
+    distanceKm: 8.7,
+    peopleServed: 140,
+    category: 'Winter Clothes',
+    quantity: 20,
+    priority: 'Critical',
+    requiredBy: '2026-12-18',
+    notes: 'Thermal innerwear & woollen caps currently in transit.',
+    status: 'In Transit',
+    matchedCentreId: 'CTR-002',
+    matchedCentreName: 'Northside Warmth Hub',
+    matchedInventoryId: 'INV-203',
+    createdAt: '2026-12-17 15:50',
   },
 ];
 
@@ -180,16 +217,16 @@ export const INITIAL_AUDIT_LOGS: AuditLog[] = [
 ];
 
 export const STEP_FUNCTIONS_STAGES: StepFunctionsStage[] = [
-  { step: 1, name: 'Validate Request', aws: 'AWS Lambda + Zod', invariant: 'Schema & non-negative quantity check', recovery: 'Immediate 400 rejection; no DB write' },
-  { step: 2, name: 'Check Inventory', aws: 'DynamoDB GSI1 Query', invariant: 'Read only available > 0 stock', recovery: 'Exponential backoff (3 retries)' },
-  { step: 3, name: 'Explainable Matching', aws: 'Lambda Matching Engine', invariant: 'Deterministic score (Stock, Dist, Priority, Cond)', recovery: 'Fallback to secondary hub' },
-  { step: 4, name: 'Approve Allocation', aws: 'API Gateway + Cognito', invariant: 'Centre RBAC JWT verified server-side', recovery: 'Timeout escalates to Admin' },
-  { step: 5, name: 'Atomic Reservation', aws: 'DynamoDB TransactWrite', invariant: 'ConditionExpression: available >= :req', recovery: 'Catch ConditionalCheckFailed -> Re-match' },
-  { step: 6, name: 'Create Pickup Task', aws: 'DynamoDB PutItem', invariant: 'Unique TaskId + Idempotency Key', recovery: 'Compensating release of reserved stock' },
-  { step: 7, name: 'Volunteer Claim Lock', aws: 'Step Functions Callback', invariant: 'status = :AVAILABLE atomic lock', recovery: 'Zero Lambda idle cost (Task Token)' },
-  { step: 8, name: 'Pickup Confirmed', aws: 'Lambda + S3 Presigned', invariant: 'Assigned volunteer ID matches JWT', recovery: 'Cancel returns task to Available pool' },
-  { step: 9, name: 'Delivery & Proof', aws: 'S3 + DynamoDB Update', invariant: 'Completed delivery cannot fire twice', recovery: 'Discrepancy flags Admin reconciliation' },
-  { step: 10, name: 'Reconcile & Notify', aws: 'DynamoDB + Amazon SES', invariant: 'Reserved -> Distributed + AuditLog', recovery: 'SES failure never rolls back DB commit' },
+  { step: 1, name: 'Validate Request', aws: 'Intake Check', invariant: 'Valid category and positive quantity required', recovery: 'Immediate feedback before saving' },
+  { step: 2, name: 'Check Inventory', aws: 'Live Stock', invariant: 'Reads only currently available supplies', recovery: 'Automatic refresh on conflict' },
+  { step: 3, name: 'Smart Matching', aws: 'Priority Score', invariant: 'Balances stock, distance, urgency & condition', recovery: 'Fallback to another donation centre' },
+  { step: 4, name: 'Approve Allocation', aws: 'Centre Approval', invariant: 'Verified centre operator approves match', recovery: 'Unapproved requests remain open' },
+  { step: 5, name: 'Reserve Stock', aws: 'Safe Lock', invariant: 'Prevents negative or double-booked inventory', recovery: 'Auto-prompts re-matching on conflict' },
+  { step: 6, name: 'Create Pickup Task', aws: 'Dispatch Queue', invariant: 'Creates a single unique pickup assignment', recovery: 'Releases stock if task cannot be created' },
+  { step: 7, name: 'Volunteer Accepts', aws: 'Driver Claim', invariant: 'Only one volunteer can accept a task', recovery: 'Second driver notified gracefully' },
+  { step: 8, name: 'Pickup Confirmed', aws: 'In Transit', invariant: 'Only the assigned driver updates status', recovery: 'Cancel returns task to open queue' },
+  { step: 9, name: 'Delivery & Proof', aws: 'Shelter Handoff', invariant: 'Prevents duplicate delivery confirmations', recovery: 'Issues flagged for admin review' },
+  { step: 10, name: 'Receipt Confirmed', aws: 'Complete', invariant: 'Updates totals & logs full activity trail', recovery: 'Complete transparent history' },
 ];
 
 export const ITEM_CATEGORIES: string[] = [
@@ -203,8 +240,8 @@ export const ITEM_CATEGORIES: string[] = [
 
 export const HERO_DYNAMIC_PHRASES: HeroPhrase[] = [
   { text: 'NO CHAOS.', accent: '#EFD9FF', note: '↑ zero spreadsheets, zero double-claims' },
-  { text: 'ZERO WASTE.', accent: '#68D89B', note: '↑ deterministic matching scores every batch' },
-  { text: 'ATOMIC LOCKS.', accent: '#FFAD49', note: '↑ DynamoDB conditional writes in real time' },
+  { text: 'ZERO WASTE.', accent: '#68D89B', note: '↑ smart matching for every batch' },
+  { text: 'SAFE STOCK.', accent: '#FFAD49', note: '↑ verified inventory updates in real time' },
   { text: 'EVERY NIGHT.', accent: '#FFB5E8', note: '↑ verified warmth from hub to shelter door' },
-  { text: 'LIVE DISPATCH.', accent: '#A8E4FF', note: '↑ 10-stage AWS Step Functions orchestration' },
+  { text: 'LIVE DISPATCH.', accent: '#A8E4FF', note: '↑ tracked from pickup to shelter delivery' },
 ];
